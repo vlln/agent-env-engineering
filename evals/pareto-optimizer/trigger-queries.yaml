@@ -1,0 +1,21 @@
+skill: pareto-optimizer
+version: "3.0.0"
+
+should_trigger:
+  direct:
+    - "Run Pareto optimization on our session loader to cut reopen latency without bloating code size."
+    - "Compress this module toward its minimal algorithmic essence while preserving all edge-case contracts."
+    - "Analyze the (L, T, S) trade-offs in this storage engine and estimate the theoretical lower bounds before refactoring."
+  indirect:
+    - "This service is burning too much RSS and takes 4 seconds to cold-start; push its efficiency as close to the hardware limit as possible."
+    - "Strip out the abstraction bloat and redundant glue code in this core package without breaking any public behavior."
+    - "Help me decide between an in-memory streaming pipeline and a disk-spilling batch design for this parser."
+
+should_not_trigger:
+  near_miss:
+    - "Audit our test suite for false-green assertions and add fault-injection tests without touching production code."
+    - "Add a new OAuth2 login endpoint to the Express server."
+    - "Explain what Big-O notation and amortized time complexity mean."
+  unrelated:
+    - "Summarize the key differences between MIT and Apache-2.0 licenses."
+    - "Draft a release changelog for v1.2.0."

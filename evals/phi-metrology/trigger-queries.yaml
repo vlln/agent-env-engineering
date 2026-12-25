@@ -1,0 +1,46 @@
+# Trigger evaluation queries for phi-metrology
+# Covers direct positive, indirect positive, near-miss negative, and unrelated negative cases.
+
+queries:
+  - id: pos-direct-1
+    prompt: "Run phi-metrology on packages/core/agent to find blind spots and build anti-mock observers."
+    expected_trigger: true
+    category: direct_positive
+
+  - id: pos-direct-2
+    prompt: "给这个 Go 项目的持久化模块做一次反假绿体检，补齐持久化观测器，先不要改业务代码。"
+    expected_trigger: true
+    category: direct_positive
+
+  - id: pos-indirect-1
+    prompt: "Our test suite has 85% line coverage and all tests are green, but I don't trust it before refactoring. Audit where our verification is blind and add durable tests that catch real regressions without touching src/."
+    expected_trigger: true
+    category: indirect_positive
+
+  - id: pos-indirect-2
+    prompt: "准备对这个内核做代码压缩和性能优化，先帮我建立一套可信的正确性护栏并校准现有测试有没有假绿。"
+    expected_trigger: true
+    category: indirect_positive
+
+  - id: neg-near-miss-1
+    prompt: "Fix the panic in src/terminal.go when page-up runs after wait."
+    expected_trigger: false
+    category: near_miss_negative
+    rationale: "Direct bug-fixing request requiring production code edits."
+
+  - id: neg-near-miss-2
+    prompt: "Optimize session-open latency in format.ts from 250ms down to 80ms and shrink SLOC."
+    expected_trigger: false
+    category: near_miss_negative
+    rationale: "Performance/complexity optimization belongs to pareto-optimizer, not phi-metrology."
+
+  - id: neg-near-miss-3
+    prompt: "Write a quick unit test with mocks for getUserById()."
+    expected_trigger: false
+    category: near_miss_negative
+    rationale: "Explicit request for a small mocked unit test, not orthogonal anti-mock observer metrology."
+
+  - id: neg-unrelated-1
+    prompt: "Explain how Zstd dictionary compression works in 3 paragraphs."
+    expected_trigger: false
+    category: unrelated_negative
